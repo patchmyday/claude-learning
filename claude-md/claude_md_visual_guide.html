@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md Visual Guide &mdash; Best Practices</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181b24;
+    --surface2: #1e2230;
+    --border: #2a2f3e;
+    --accent: #c084fc;
+    --accent2: #818cf8;
+    --accent3: #38bdf8;
+    --green: #4ade80;
+    --red: #f87171;
+    --orange: #fb923c;
+    --yellow: #fbbf24;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(180deg, rgba(192,132,252,0.08) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .hero p { color: var(--text2); font-size: 1.15rem; max-width: 600px; margin: 0 auto; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--text2); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    padding: 6px 14px; border-radius: 6px; transition: all 0.2s;
+  }
+  nav a:hover { color: var(--text); background: var(--surface2); }
+
+  /* Sections */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  h2 {
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  h2 .num {
+    font-size: 0.8rem; font-weight: 600; color: var(--accent);
+    display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .section-desc { color: var(--text2); margin-bottom: 36px; font-size: 1rem; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+
+  /* Mermaid */
+  .mermaid-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 24px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+  }
+  .mermaid { display: flex; justify-content: center; }
+  .mermaid svg { max-width: 100%; }
+
+  /* Maturity Model */
+  .maturity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .level-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .level-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .level-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .level-card.l0::before { background: var(--text3); }
+  .level-card.l1::before { background: var(--red); }
+  .level-card.l2::before { background: var(--orange); }
+  .level-card.l3::before { background: var(--yellow); }
+  .level-card.l4::before { background: var(--green); }
+  .level-card.l5::before { background: var(--accent3); }
+  .level-card.l6::before { background: var(--accent); }
+  .level-badge {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+    padding: 3px 10px; border-radius: 4px; margin-bottom: 10px;
+  }
+  .l0 .level-badge { background: rgba(100,116,139,0.2); color: var(--text3); }
+  .l1 .level-badge { background: rgba(248,113,113,0.15); color: var(--red); }
+  .l2 .level-badge { background: rgba(251,146,60,0.15); color: var(--orange); }
+  .l3 .level-badge { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .l4 .level-badge { background: rgba(74,222,128,0.15); color: var(--green); }
+  .l5 .level-badge { background: rgba(56,189,248,0.15); color: var(--accent3); }
+  .l6 .level-badge { background: rgba(192,132,252,0.15); color: var(--accent); }
+  .level-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+  .level-card p { color: var(--text2); font-size: 0.88rem; line-height: 1.5; }
+  .level-card ul { color: var(--text2); font-size: 0.85rem; padding-left: 18px; margin-top: 8px; }
+  .level-card li { margin-bottom: 3px; }
+
+  /* Before/After */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) { .comparison { grid-template-columns: 1fr; } }
+  .comparison-panel {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .comparison-panel.bad { border-color: rgba(248,113,113,0.3); }
+  .comparison-panel.good { border-color: rgba(74,222,128,0.3); }
+  .comparison-header {
+    padding: 10px 16px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .bad .comparison-header { background: rgba(248,113,113,0.1); color: var(--red); }
+  .good .comparison-header { background: rgba(74,222,128,0.1); color: var(--green); }
+  .comparison-body {
+    padding: 16px;
+    background: var(--surface);
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--text2);
+    white-space: pre-wrap;
+    min-height: 200px;
+  }
+  .comparison-body .comment { color: var(--text3); }
+  .comparison-body .heading { color: var(--accent3); font-weight: 600; }
+  .comparison-body .good-line { color: var(--green); }
+  .comparison-body .bad-line { color: var(--red); }
+
+  /* Token Budget */
+  .budget-visual {
+    display: flex; align-items: center; gap: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    flex-wrap: wrap;
+  }
+  .budget-bar-container { flex: 1; min-width: 280px; }
+  .budget-bar {
+    height: 40px; border-radius: 8px; overflow: hidden;
+    display: flex; background: var(--surface2);
+    margin-bottom: 12px;
+  }
+  .budget-segment {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 600; white-space: nowrap;
+    transition: width 0.6s ease;
+  }
+  .budget-legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    font-size: 0.82rem; color: var(--text2);
+  }
+  .budget-legend span { display: flex; align-items: center; gap: 6px; }
+  .budget-dot {
+    width: 10px; height: 10px; border-radius: 3px; display: inline-block;
+  }
+  .budget-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    min-width: 220px;
+  }
+  .budget-stat {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .budget-stat .num {
+    font-size: 1.6rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .budget-stat .label { font-size: 0.75rem; color: var(--text3); margin-top: 2px; }
+
+  /* Cheat Sheet */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .cheat-card h4 {
+    font-size: 0.92rem; font-weight: 600; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cheat-card h4 .icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+  }
+  .cheat-card ul { list-style: none; padding: 0; }
+  .cheat-card li {
+    padding: 5px 0;
+    font-size: 0.85rem;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(42,47,62,0.5);
+  }
+  .cheat-card li:last-child { border-bottom: none; }
+  .cheat-card li code {
+    background: var(--surface2);
+    padding: 2px 6px; border-radius: 4px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.78rem;
+    color: var(--accent3);
+  }
+  .do { color: var(--green); }
+  .dont { color: var(--red); }
+
+  /* Decision Tree label */
+  .diagram-label {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text3);
+    margin-top: 8px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text3);
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>CLAUDE.md Visual Guide</h1>
+  <p>Everything you need to know about writing effective CLAUDE.md files &mdash; from file hierarchy to maturity models, in one visual reference.</p>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#hierarchy">Hierarchy</a>
+  <a href="#decision">Decision Tree</a>
+  <a href="#maturity">Maturity Model</a>
+  <a href="#beforeafter">Before / After</a>
+  <a href="#budget">Token Budget</a>
+  <a href="#cheatsheet">Cheat Sheet</a>
+</nav>
+
+<div class="container">
+
+<!-- 1. File Hierarchy -->
+<section id="hierarchy">
+  <h2><span class="num">01 &mdash; File Hierarchy</span>How CLAUDE.md Files Stack Up</h2>
+  <p class="section-desc">Instructions cascade from broadest (enterprise policy) to most specific (subdirectory). Later layers override earlier ones. All are concatenated into the system prompt.</p>
+
+  <div class="mermaid-wrapper">
+    <pre class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#c084fc', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#2a2f3e', 'lineColor': '#818cf8', 'secondaryColor': '#1e2230', 'tertiaryColor': '#181b24', 'background': '#181b24', 'mainBkg': '#1e2230', 'nodeBorder': '#2a2f3e', 'clusterBkg': '#181b24', 'titleColor': '#e2e8f0'}}}%%
+flowchart TD
+    A["<b>Managed Policy</b><br/><i>Enterprise / org-wide rules</i><br/>Set by admin, cannot override"]:::policy
+    B["<b>~/.claude/CLAUDE.md</b><br/><i>User-level preferences</i><br/>Your personal defaults"]:::user
+    C["<b>PROJECT/CLAUDE.md</b><br/><i>Project root instructions</i><br/>Shared via git, team-wide"]:::project
+    D["<b>.claude/CLAUDE.md</b><br/><i>Local project config</i><br/>gitignored, personal overrides"]:::local
+    E["<b>src/CLAUDE.md</b><br/><i>Subdirectory scoping</i><br/>Only loaded when relevant"]:::subdir
+    F["<b>.claude/rules/*.md</b><br/><i>Conditional rules</i><br/>Glob-matched, on-demand"]:::rules
+
+    A --> B --> C --> D --> E
+    C --> F
+
+    classDef policy fill:#7c3aed22,stroke:#7c3aed,color:#c4b5fd
+    classDef user fill:#818cf822,stroke:#818cf8,color:#a5b4fc
+    classDef project fill:#38bdf822,stroke:#38bdf8,color:#7dd3fc
+    classDef local fill:#4ade8022,stroke:#4ade80,color:#86efac
+    classDef subdir fill:#fbbf2422,stroke:#fbbf24,color:#fde68a
+    classDef rules fill:#fb923c22,stroke:#fb923c,color:#fed7aa
+    </pre>
+  </div>
+  <p class="diagram-label">Instructions flow top-to-bottom. More specific files can override or extend broader ones.</p>
+</section>
+
+<!-- 2. Decision Tree -->
+<section id="decision">
+  <h2><span class="num">02 &mdash; Decision Tree</span>Should This Go in CLAUDE.md?</h2>
+  <p class="section-desc">Use this flowchart to decide where (or whether) to put an instruction.</p>
+
+  <div class="mermaid-wrapper">
+    <pre class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#c084fc', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#2a2f3e', 'lineColor': '#818cf8', 'secondaryColor': '#1e2230', 'tertiaryColor': '#181b24', 'background': '#181b24', 'mainBkg': '#1e2230', 'nodeBorder': '#2a2f3e'}}}%%
+flowchart TD
+    START(["You have an instruction for Claude"]):::start
+    Q1{"Is it a code style<br/>or formatting rule?"}
+    LINT["Use a <b>linter / formatter</b> instead<br/>ESLint, Prettier, Black, etc."]:::lint
+    Q2{"Does it apply to<br/>all your projects?"}
+    USER["<b>~/.claude/CLAUDE.md</b><br/>User-level preferences"]:::user
+    Q3{"Should the whole<br/>team follow it?"}
+    PROJECT["<b>CLAUDE.md</b> in project root<br/>Commit to git"]:::project
+    Q4{"Only relevant to<br/>specific files/dirs?"}
+    Q5{"Is it conditional on<br/>file type or pattern?"}
+    SUBDIR["<b>subdir/CLAUDE.md</b><br/>Scoped instructions"]:::subdir
+    RULES["<b>.claude/rules/*.md</b><br/>With glob frontmatter"]:::rules
+    LOCAL["<b>.claude/CLAUDE.md</b><br/>Local-only, gitignored"]:::local
+
+    START --> Q1
+    Q1 -- "Yes" --> LINT
+    Q1 -- "No" --> Q2
+    Q2 -- "Yes" --> USER
+    Q2 -- "No" --> Q3
+    Q3 -- "Yes" --> PROJECT
+    Q3 -- "No" --> Q4
+    Q4 -- "Yes" --> Q5
+    Q4 -- "No" --> LOCAL
+    Q5 -- "Pattern-based" --> RULES
+    Q5 -- "Directory-based" --> SUBDIR
+
+    classDef start fill:#c084fc33,stroke:#c084fc,color:#e2e8f0
+    classDef lint fill:#f8717133,stroke:#f87171,color:#fca5a5
+    classDef user fill:#818cf822,stroke:#818cf8,color:#a5b4fc
+    classDef project fill:#38bdf822,stroke:#38bdf8,color:#7dd3fc
+    classDef subdir fill:#fbbf2422,stroke:#fbbf24,color:#fde68a
+    classDef rules fill:#fb923c22,stroke:#fb923c,color:#fed7aa
+    classDef local fill:#4ade8022,stroke:#4ade80,color:#86efac
+    </pre>
+  </div>
+</section>
+
+<!-- 3. Maturity Model -->
+<section id="maturity">
+  <h2><span class="num">03 &mdash; Maturity Model</span>The L0&ndash;L6 CLAUDE.md Progression</h2>
+  <p class="section-desc">Where does your project stand? Each level builds on the previous one.</p>
+
+  <div class="maturity-grid">
+    <div class="level-card l0">
+      <span class="level-badge">L0 &mdash; None</span>
+      <h4>No CLAUDE.md</h4>
+      <p>Claude uses only its training knowledge. Every session starts from zero context.</p>
+      <ul><li>No project-specific guidance</li><li>Inconsistent outputs across sessions</li></ul>
+    </div>
+    <div class="level-card l1">
+      <span class="level-badge">L1 &mdash; Basics</span>
+      <h4>Bare-Bones File</h4>
+      <p>A root CLAUDE.md exists with basic info: language, framework, build commands.</p>
+      <ul><li><code>Tech stack: React + TypeScript</code></li><li><code>Run tests: npm test</code></li></ul>
+    </div>
+    <div class="level-card l2">
+      <span class="level-badge">L2 &mdash; Conventions</span>
+      <h4>Style &amp; Patterns</h4>
+      <p>Adds project conventions: naming, architecture patterns, preferred libraries.</p>
+      <ul><li>Naming conventions documented</li><li>Architecture patterns described</li><li>Key abstractions explained</li></ul>
+    </div>
+    <div class="level-card l3">
+      <span class="level-badge">L3 &mdash; Workflows</span>
+      <h4>Process Guidance</h4>
+      <p>Includes workflow instructions: how to test, deploy, review, and branch.</p>
+      <ul><li>PR workflow documented</li><li>Testing strategy specified</li><li>CI/CD integration notes</li></ul>
+    </div>
+    <div class="level-card l4">
+      <span class="level-badge">L4 &mdash; Scoped</span>
+      <h4>Multi-File Hierarchy</h4>
+      <p>Uses subdirectory CLAUDE.md files and/or .claude/rules/ for targeted guidance.</p>
+      <ul><li>Subdirectory scoping active</li><li>Conditional rules with globs</li><li>Team vs personal separation</li></ul>
+    </div>
+    <div class="level-card l5">
+      <span class="level-badge">L5 &mdash; Optimized</span>
+      <h4>Token-Aware &amp; Tested</h4>
+      <p>Instructions are concise, tested for effectiveness, and stay within token budgets.</p>
+      <ul><li>No redundant instructions</li><li>Verified with real tasks</li><li>Budget-conscious authoring</li></ul>
+    </div>
+    <div class="level-card l6">
+      <span class="level-badge">L6 &mdash; Living</span>
+      <h4>Continuously Evolved</h4>
+      <p>CLAUDE.md is reviewed regularly, updated with lessons learned, and treated as living documentation.</p>
+      <ul><li>Regular review cadence</li><li>Feedback loop from users</li><li>Evolves with the project</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Before/After -->
+<section id="beforeafter">
+  <h2><span class="num">04 &mdash; Before / After</span>Bad vs Good CLAUDE.md Files</h2>
+  <p class="section-desc">Side-by-side comparison of common anti-patterns and their fixes.</p>
+
+  <!-- Example 1 -->
+  <div class="card">
+    <h3>Example 1: Root CLAUDE.md</h3>
+    <div class="comparison">
+      <div class="comparison-panel bad">
+        <div class="comparison-header">Bad &mdash; Vague &amp; Bloated</div>
+        <div class="comparison-body"><span class="heading"># My Project</span>
+
+<span class="bad-line">This is a project that uses React and Node.js.
+We built it last year. It's pretty complex.
+There are many files and folders.
+Please be careful when editing things.
+
+## About the team
+We have 5 developers. John handles backend,
+Sarah handles frontend... (200 more words)
+
+## History
+We started in 2023 and migrated from Angular...
+(500 words of irrelevant backstory)
+
+## Code Style
+Use good variable names.
+Write clean code.
+Make sure everything works.</span></div>
+      </div>
+      <div class="comparison-panel good">
+        <div class="comparison-header">Good &mdash; Concise &amp; Actionable</div>
+        <div class="comparison-body"><span class="heading"># Project: Acme Dashboard</span>
+
+<span class="good-line">React 18 + TypeScript + Vite frontend
+Node.js + Express + Prisma backend
+PostgreSQL database
+
+## Commands
+- Build: `npm run build`
+- Test: `npm test`
+- Lint: `npm run lint` (must pass before commit)
+- Dev: `npm run dev` (port 3000)
+
+## Conventions
+- Components: PascalCase, one per file
+- API routes: kebab-case, versioned `/api/v1/`
+- State: Zustand stores in `src/stores/`
+- Errors: use `AppError` class from `src/lib/`
+
+## Key patterns
+- All DB access through Prisma service layer
+- Auth middleware on all `/api/` routes
+- Feature flags via `src/config/features.ts`</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 2 -->
+  <div class="card">
+    <h3>Example 2: Instruction Style</h3>
+    <div class="comparison">
+      <div class="comparison-panel bad">
+        <div class="comparison-header">Bad &mdash; Contradictory &amp; Ambiguous</div>
+        <div class="comparison-body"><span class="bad-line">Always use semicolons.
+Actually, don't use semicolons in new code.
+
+Try to write tests when possible.
+Tests aren't required but they're nice.
+
+Use any state management you want.
+Oh wait, we prefer Redux. Or Zustand.
+Actually just use whatever.
+
+Make sure the code is really good and follows
+best practices and is well-documented and has
+no bugs and is performant and accessible and
+secure and maintainable.</span></div>
+      </div>
+      <div class="comparison-panel good">
+        <div class="comparison-header">Good &mdash; Decisive &amp; Specific</div>
+        <div class="comparison-body"><span class="good-line">## Strict rules
+- Every new function MUST have a unit test
+- State management: Zustand only (no Redux)
+- Formatting: handled by Prettier (don't fight it)
+
+## Testing
+- Unit tests: Vitest, co-located as `*.test.ts`
+- Integration: Playwright in `tests/e2e/`
+- Run `npm test` before every commit
+
+## When adding a new API endpoint
+1. Add route in `src/routes/`
+2. Add validation schema in `src/schemas/`
+3. Add integration test
+4. Update OpenAPI spec in `docs/api.yaml`</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Token Budget -->
+<section id="budget">
+  <h2><span class="num">05 &mdash; Token Budget</span>Understanding Your Context Window</h2>
+  <p class="section-desc">CLAUDE.md competes for space in the system prompt. Keep it lean.</p>
+
+  <div class="budget-visual">
+    <div class="budget-bar-container">
+      <div style="font-size:0.85rem;font-weight:600;margin-bottom:12px;color:var(--text);">System Prompt Composition</div>
+      <div class="budget-bar">
+        <div class="budget-segment" style="width:33%;background:linear-gradient(135deg,#7c3aed,#818cf8);color:#fff;">Core (~50)</div>
+        <div class="budget-segment" style="width:45%;background:linear-gradient(135deg,#38bdf8,#4ade80);color:#0f1117;">Your CLAUDE.md (~100&ndash;150)</div>
+        <div class="budget-segment" style="width:22%;background:var(--surface2);color:var(--text3);">Overhead</div>
+      </div>
+      <div class="budget-legend">
+        <span><span class="budget-dot" style="background:var(--accent2);"></span> System instructions (~50 lines)</span>
+        <span><span class="budget-dot" style="background:var(--accent3);"></span> Your budget (~100&ndash;150 lines)</span>
+        <span><span class="budget-dot" style="background:var(--surface2);"></span> Tool defs, context, etc.</span>
+      </div>
+    </div>
+    <div class="budget-stats">
+      <div class="budget-stat">
+        <div class="num">~50</div>
+        <div class="label">System prompt lines</div>
+      </div>
+      <div class="budget-stat">
+        <div class="num">100&ndash;150</div>
+        <div class="label">Your CLAUDE.md budget</div>
+      </div>
+      <div class="budget-stat">
+        <div class="num">0</div>
+        <div class="label">Ideal wasted tokens</div>
+      </div>
+      <div class="budget-stat">
+        <div class="num">&infin;</div>
+        <div class="label">Value per concise line</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Token-Saving Tips</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:0.88rem;">
+      <div>
+        <div style="color:var(--green);font-weight:600;margin-bottom:8px;">Do</div>
+        <ul style="color:var(--text2);padding-left:18px;">
+          <li>Use bullet points, not paragraphs</li>
+          <li>One instruction per line</li>
+          <li>Be specific and actionable</li>
+          <li>Use code examples (short!)</li>
+          <li>Move verbose docs to separate files</li>
+        </ul>
+      </div>
+      <div>
+        <div style="color:var(--red);font-weight:600;margin-bottom:8px;">Don't</div>
+        <ul style="color:var(--text2);padding-left:18px;">
+          <li>Write essays or backstory</li>
+          <li>Repeat what linters enforce</li>
+          <li>Include obvious instructions</li>
+          <li>Add "please" or filler language</li>
+          <li>Paste entire config files</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Cheat Sheet -->
+<section id="cheatsheet">
+  <h2><span class="num">06 &mdash; Cheat Sheet</span>Quick Reference Card</h2>
+  <p class="section-desc">Clip-and-keep reference for your CLAUDE.md workflow.</p>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <h4><span class="icon" style="background:rgba(56,189,248,0.15);color:var(--accent3);">&#128193;</span> File Locations</h4>
+      <ul>
+        <li><code>~/.claude/CLAUDE.md</code> &rarr; User global</li>
+        <li><code>CLAUDE.md</code> (root) &rarr; Team shared</li>
+        <li><code>.claude/CLAUDE.md</code> &rarr; Local only</li>
+        <li><code>src/CLAUDE.md</code> &rarr; Subdirectory scope</li>
+        <li><code>.claude/rules/*.md</code> &rarr; Conditional rules</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h4><span class="icon" style="background:rgba(74,222,128,0.15);color:var(--green);">&#10003;</span> Must-Have Sections</h4>
+      <ul>
+        <li><span class="do">&#10003;</span> Tech stack &amp; versions</li>
+        <li><span class="do">&#10003;</span> Build / test / lint commands</li>
+        <li><span class="do">&#10003;</span> Key conventions &amp; patterns</li>
+        <li><span class="do">&#10003;</span> Architecture decisions</li>
+        <li><span class="do">&#10003;</span> Common gotchas / pitfalls</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h4><span class="icon" style="background:rgba(248,113,113,0.15);color:var(--red);">&#10007;</span> Common Anti-Patterns</h4>
+      <ul>
+        <li><span class="dont">&#10007;</span> Restating linter rules</li>
+        <li><span class="dont">&#10007;</span> Long prose paragraphs</li>
+        <li><span class="dont">&#10007;</span> Contradictory instructions</li>
+        <li><span class="dont">&#10007;</span> Obvious advice ("write clean code")</li>
+        <li><span class="dont">&#10007;</span> Pasting full config files</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h4><span class="icon" style="background:rgba(192,132,252,0.15);color:var(--accent);">&#9734;</span> Pro Tips</h4>
+      <ul>
+        <li>Use <code>/init</code> to bootstrap a CLAUDE.md</li>
+        <li>Use glob frontmatter in rules files</li>
+        <li>Keep total under ~150 effective lines</li>
+        <li>Review &amp; prune quarterly</li>
+        <li>Test instructions with real tasks</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h4><span class="icon" style="background:rgba(251,191,36,0.15);color:var(--yellow);">&#9881;</span> Rules File Format</h4>
+      <ul>
+        <li>Place in <code>.claude/rules/</code></li>
+        <li>Add glob in YAML frontmatter:</li>
+        <li><code>---</code><br/><code>globs: ["*.tsx", "src/api/**"]</code><br/><code>---</code></li>
+        <li>Rules load only when matching files are in context</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h4><span class="icon" style="background:rgba(129,140,248,0.15);color:var(--accent2);">&#128736;</span> Maintenance Checklist</h4>
+      <ul>
+        <li>Remove instructions that no longer apply</li>
+        <li>Update commands when tooling changes</li>
+        <li>Check for contradictions after edits</li>
+        <li>Verify instructions are actionable</li>
+        <li>Measure: does Claude follow them?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  CLAUDE.md Visual Guide &mdash; A reference for building effective AI-assisted development workflows.
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    fontFamily: 'SF Pro Display, -apple-system, sans-serif',
+    flowchart: { curve: 'basis', padding: 16 }
+  });
+</script>
+</body>
+</html>
