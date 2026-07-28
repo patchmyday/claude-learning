@@ -27,6 +27,10 @@ Grep-based selective memory retrieval for Claude Code — zero LLM tokens for re
 Model Context Protocol server development.
 - MCP Security Proxy — proxy with dashboard UI
 
+### Security
+Building security knowledge through open source contribution.
+- [Open Source Contribution Roadmap](security/open-source-contribution-roadmap.md) — curated projects, tiered by fit, with a contribution plan and log
+
 ### Agent Orchestration
 Patterns for coordinating multiple Claude agents.
 - Subagents vs Agent Teams decision framework
