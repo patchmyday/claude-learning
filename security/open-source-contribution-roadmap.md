@@ -117,6 +117,40 @@ contributions have built confidence.
 5. **Month 6: reassess.** Keep the project that's teaching the most; consider a
    Tier 3 project.
 
+## promptfoo quickstart (researched July 2026)
+
+Full guide: [promptfoo.dev/docs/contributing](https://www.promptfoo.dev/docs/contributing/) ·
+[Discord](https://discord.gg/promptfoo) ·
+[good-first-issue list](https://github.com/promptfoo/promptfoo/issues?q=state%3Aopen+label%3Agood-first-issue)
+
+**Setup** (Node version from `.nvmrc`, npm 11+):
+
+```bash
+# 1. Fork github.com/promptfoo/promptfoo on GitHub first, then:
+git clone https://github.com/<your-username>/promptfoo.git
+cd promptfoo
+nvm use
+npm install -g npm@11
+npm install
+npm run build
+npm run dev        # Express server :15500 + web UI :3000
+npm link           # then `promptfoo eval --config ...` uses your local build
+```
+
+**Before every PR:** `npm test`, `npm run format`, `npm run lint`. New tests use
+Vitest. PR titles follow Conventional Commits (`fix:`, `feat:`, `docs:`); commits
+themselves can be messy (they squash-merge). Draft PRs for early feedback are
+encouraged.
+
+**What they want:** bug fixes, docs, new providers (`src/providers/`), custom
+assertions (`src/assertions/` + type in `src/types/index.ts`), RAG/agent features,
+red-team improvements. AI-assisted contributions are explicitly welcomed — you just
+need to be able to explain the change and include verification steps.
+
+**Realistic entry points** (the `good-first-issue` label is sparse — only a couple
+open): docs fixes while learning the tool, reproducing + commenting on open bugs,
+adding tests, then a small assertion or provider tweak.
+
 ## Contribution log
 
 | Date | Project | PR | What I learned |
